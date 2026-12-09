@@ -212,7 +212,6 @@ body{overflow-x:clip;font-family:var(--font);font-weight:400;color:#fff;backgrou
 
 
 /* --- 01 Продукты · вариант Б (переключается кликом по заголовку) --- */
-#prodTitle{cursor:pointer}
 .products .pb-grid{display:none}
 .products.vb .cards,.products.vb .p-side .btn{display:none}
 .products.vb .pb-grid{display:grid;animation:vbIn .7s var(--ease-out)}
@@ -282,6 +281,9 @@ body{overflow-x:clip;font-family:var(--font);font-weight:400;color:#fff;backgrou
 .jv-card:hover .rbtn{background:var(--black)}
 .jv-top{display:flex;justify-content:space-between;align-items:center}
 .jv-top img{display:block;mix-blend-mode:multiply}
+.jv-top .th-d{display:none}
+html[data-theme="dark"] .jv-top .th-l{display:none}
+html[data-theme="dark"] .jv-top .th-d{display:block}
 .jv-ix{font-size:calc(12 * var(--u));line-height:1.4;color:rgba(9,9,9,.5)}
 .jv-cap{margin-top:calc(13 * var(--u));font-size:calc(12 * var(--u));line-height:1.4;letter-spacing:.04em;text-transform:uppercase;color:rgba(9,9,9,.6)}
 .jv-bot p{margin-top:calc(14 * var(--u));font-size:calc(17 * var(--u));line-height:1.4}
@@ -767,7 +769,7 @@ body.menu-open{overflow:hidden}
   <div class="p-head">
     <div>
       <div class="caps p-lbl">[ 01 — Продукты ]</div>
-      <h2 class="p-h2 light" id="prodTitle" title="Переключить вид блока">Отечественные технологии —&nbsp;основа цифрового суверенитета</h2>
+      <h2 class="p-h2 light" id="prodTitle">Отечественные технологии —&nbsp;основа цифрового суверенитета</h2>
     </div>
     <div class="p-side">
       <p>Разрабатываем полный стек программного обеспечения для создания защищенной и управляемой ИТ-инфраструктуры.</p>
@@ -862,7 +864,7 @@ body.menu-open{overflow:hidden}
   <h2 class="h2-48 subs-h">Технологии<br>в партнёрстве</h2>
   <div class="jv-row" id="jvRow">
     <a class="jv-card" href="#" data-r>
-      <div class="jv-top"><img src="img/logo-redsoft-center.png" data-dark="img/logo-center-white.svg" alt="РЕД СОФТ ЦЕНТР" width="247" height="24"><span class="rbtn red" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span></div>
+      <div class="jv-top"><img class="th-l" src="img/logo-redsoft-center.png" alt="РЕД СОФТ ЦЕНТР" width="247" height="24"><img class="th-d" src="img/logo-center-white.svg" alt="РЕД СОФТ ЦЕНТР" width="247" height="24"><span class="rbtn red" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span></div>
       <div class="jv-bot"><div class="jv-ix">01</div><div class="jv-cap">Участник фонда «Сколково»</div><p>Центр инновационных разработок: готовые решения для бизнеса и&nbsp;госсектора на&nbsp;базе самых современных технологий</p></div>
     </a>
     <div class="jv-tile" data-r style="transition-delay:.1s">
@@ -871,7 +873,7 @@ body.menu-open{overflow:hidden}
       <div class="jv-count"><b>2</b><span>совместных<br>предприятия</span></div>
     </div>
     <a class="jv-card" href="#" data-r style="transition-delay:.2s">
-      <div class="jv-top"><img src="img/logo-red-intl.png" data-dark="img/logo-red-intl-dark.png" alt="RED International" width="82" height="34"><span class="rbtn red" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span></div>
+      <div class="jv-top"><img class="th-l" src="img/logo-red-intl.png" alt="RED International" width="82" height="34"><img class="th-d" src="img/logo-red-intl-dark.png" alt="RED International" width="82" height="34"><span class="rbtn red" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span></div>
       <div class="jv-bot"><div class="jv-ix">02</div><div class="jv-cap">Совместное предприятие с «Passion» (Китай)</div><p>Производство мобильных и стационарных устройств на базе новейшего оборудования и российских операционных систем.</p></div>
     </a>
     <span class="jv-link" style="left:calc(400 * var(--w))" aria-hidden="true"></span>
@@ -1204,9 +1206,6 @@ body.menu-open{overflow:hidden}
 
 
   /* ---------- Продукты: клик по заголовку переключает вариант блока (карточки ⇄ список) ---------- */
-  document.getElementById('prodTitle').addEventListener('click', () => {
-    document.getElementById('products').classList.toggle('vb');
-  });
   (() => {
     const list = document.getElementById('pbList'); if (!list) return;
     const data = JSON.parse(document.getElementById('pbData').textContent);
@@ -1308,6 +1307,11 @@ body.menu-open{overflow:hidden}
     <button type="button" data-theme-set="light" data-tip="Светлая тема" aria-label="Светлая тема" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2L16 16M4 16l1.8-1.8M14.2 5.8L16 4"/></svg></button>
     <button type="button" data-theme-set="flat" data-tip="Тёмная тема" aria-label="Тёмная тема" aria-pressed="false"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg></button>
   </div>
+  <div class="sw-grp" role="group" aria-label="Вид каталога">
+    <span class="sw-lbl">Каталог</span>
+    <button type="button" data-cat-set="grid" data-tip="Карточки" aria-label="Каталог карточками" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="6" height="6"/><rect x="11" y="3" width="6" height="6"/><rect x="3" y="11" width="6" height="6"/><rect x="11" y="11" width="6" height="6"/></svg></button>
+    <button type="button" data-cat-set="list" data-tip="Список с картинкой" aria-label="Каталог списком с большой картинкой" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h5M3 10h5M3 15h5"/><rect x="11" y="3" width="6" height="14"/></svg></button>
+  </div>
   <div class="sw-grp" role="group" aria-label="Фото продуктов">
     <span class="sw-lbl">Фото</span>
     <button type="button" class="sw-dot" data-photo-set="light" data-tip="Светлые фото" aria-label="Светлые фото" aria-pressed="true"><i style="background:#ECEDEF"></i></button>
@@ -1344,6 +1348,12 @@ body.menu-open{overflow:hidden}
   apply(false);
   tBtns.forEach(b => b.addEventListener('click', () => { theme = b.dataset.themeSet; set('rs-theme', theme); apply(true); }));
   pBtns.forEach(b => b.addEventListener('click', () => { photo = b.dataset.photoSet; set('rs-photo', photo); apply(false); }));
+  // вид каталога продуктов: карточки / список с большой картинкой
+  const cBtns = document.querySelectorAll('[data-cat-set]'), prods = document.getElementById('products');
+  function applyCat(v){ prods.classList.toggle('vb', v === 'list'); cBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.catSet === v)); }
+  let cat = get('rs-cat') === 'list' ? 'list' : 'grid'; applyCat(cat);
+  cBtns.forEach(b => b.addEventListener('click', () => { cat = b.dataset.catSet; set('rs-cat', cat); applyCat(cat);
+    const it = document.getElementById('intro'), y0 = it.offsetTop + it.offsetHeight, y1 = y0 + prods.offsetHeight - innerHeight; if (scrollY < y0 - innerHeight * .5 || scrollY > y1) scrollTo({top:y0, behavior:'smooth'}); }));
 })();
 </script>
 <script>
