@@ -49,7 +49,7 @@ body{overflow-x:clip;font-family:var(--font);font-weight:400;color:#fff;backgrou
 .btn:hover::before{transform:none}
 .btn>*{position:relative}
 .header .btn{position:absolute;right:76px;top:20px;padding:0 20px 0 16px}
-.burger{position:absolute;right:24px;top:20px;width:48px;height:48px;border:0;background:var(--black);cursor:pointer;display:block;transition:background-color .3s}
+.burger{position:fixed;right:24px;top:20px;z-index:60;width:48px;height:48px;border:0;background:var(--black);cursor:pointer;display:block;transition:background-color .3s}
 .burger i{position:absolute;left:14px;width:20px;height:2px;background:#fff;transition:transform .3s var(--ease-out)}
 .burger i:nth-child(1){top:19px}.burger i:nth-child(2){top:28px}
 .burger:hover{background:var(--red)}
@@ -531,8 +531,8 @@ html[data-theme="dark"] .m-consult:hover{color:#fff!important}
 html[data-theme="dark"] .m-close{color:var(--black)}
 .m-close svg{width:18px;height:18px;transition:transform .4s var(--ease-out)}
 .m-close:hover svg{transform:rotate(90deg)}
-.m-body{flex:1 1 auto;height:0;min-height:592px;display:grid;grid-template-columns:calc(460 * var(--w)) 1fr}
-.m-tabs{border-right:1px solid var(--ml);display:flex;flex-direction:column}
+.m-body{flex:1 1 auto;height:0;min-height:480px;display:grid;grid-template-columns:calc(460 * var(--w)) 1fr}
+.m-tabs{border-right:1px solid var(--ml);display:flex;flex-direction:column;overflow:hidden}
 .m-tab{position:relative;display:flex;align-items:center;height:max(73px,calc(73 * var(--u)));padding:0 calc(24 * var(--w));border:0;border-bottom:1px solid var(--ml);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .m-n{width:calc(48 * var(--w));font-size:12px;font-weight:300;opacity:.5}
 .m-t{font-size:calc(34 * var(--u));line-height:1.2;font-weight:300;opacity:.55;transition:opacity .25s,color .25s}
@@ -542,10 +542,10 @@ html[data-theme="dark"] .m-close{color:var(--black)}
 .m-tab.on .m-n,.m-tab.on .m-t{color:var(--red);opacity:1}
 .m-tab.on .m-t{font-weight:400}
 .m-tab.on .m-ta{opacity:1;transform:none}
-.m-panels{position:relative;min-height:0;padding:calc(24 * var(--u)) calc(40 * var(--w)) calc(32 * var(--u)) calc(39 * var(--w))}
-.m-panel{display:none;height:100%}
+.m-panels{position:relative;min-height:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;padding:calc(24 * var(--u)) calc(40 * var(--w)) calc(32 * var(--u)) calc(39 * var(--w))}
+.m-panel{display:none;min-height:100%}
 .m-panel.on{display:grid;grid-template-columns:1fr calc(443 * var(--w));column-gap:calc(38 * var(--w));animation:mIn .5s var(--ease-out)}
-@keyframes mIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes mIn{from{opacity:0}to{opacity:1}}
 .m-col{display:flex;flex-direction:column;justify-content:space-between;padding-top:calc(8 * var(--u))}
 .m-links{display:flex;flex-direction:column;gap:calc(16 * var(--u));max-width:calc(420 * var(--w))}
 .m-links a{font-size:calc(24 * var(--u));line-height:1.2;font-weight:300;transition:color .25s}
@@ -555,7 +555,7 @@ html[data-theme="dark"] .m-btn{background:#fff;color:var(--black)!important}
 html[data-theme="dark"] .m-btn:hover{color:#fff!important}
 .m-btn svg{color:var(--red)}
 .m-btn:hover svg{color:#fff}
-.m-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:calc(536 * var(--u));padding:calc(24 * var(--u));background:var(--mcard);transition:background-color .3s}
+.m-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:360px;height:100%;padding:calc(24 * var(--u));background:var(--mcard);transition:background-color .3s}
 .m-lbl{font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.6}
 .m-carr{position:absolute;right:calc(24 * var(--u));top:calc(24 * var(--u));width:16px;height:16px;color:var(--red);transition:transform .4s var(--ease-out)}
 .m-card:hover .m-carr{transform:translate(3px,-3px)}
@@ -568,8 +568,8 @@ html[data-theme="dark"] .m-btn:hover{color:#fff!important}
 .m-more svg{color:var(--red);transition:transform .4s var(--ease-out)}
 .m-card:hover .m-more svg{transform:translate(3px,-3px)}
 /* Продукты */
-.m-panel[data-i="1"].on{display:block}
-.m-prod{display:flex;flex-direction:column;height:100%}
+.m-panel[data-i="1"].on{display:flex;flex-direction:column}
+.m-prod{display:flex;flex-direction:column;flex:1}
 .m-h{font-weight:300;font-size:calc(24 * var(--u));line-height:1.2}
 .m-h2{margin-top:calc(26 * var(--u))}
 .m-grid{display:grid;grid-template-columns:repeat(4,calc(229 * var(--w)));margin-top:calc(20 * var(--u))}
@@ -583,7 +583,7 @@ html[data-theme="dark"] .m-btn:hover{color:#fff!important}
 .m-prod .m-btn{margin-top:auto;padding-top:0}
 .m-prod{padding-bottom:0}
 /* подвал меню */
-.m-foot{flex:none;display:grid;grid-template-columns:calc(459 * var(--w)) calc(344 * var(--w)) 1fr auto;align-items:start;padding:28px calc(40 * var(--w)) 32px;border-top:1px solid var(--ml)}
+.m-foot{flex:none;height:120px;display:grid;grid-template-columns:calc(459 * var(--w)) calc(344 * var(--w)) 1fr auto;align-items:start;padding:26px calc(40 * var(--w)) 0;border-top:1px solid var(--ml)}
 .m-flbl{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;font-weight:300;opacity:.6}
 .m-phone{display:block;margin-top:10px;font-weight:300;font-size:32px;line-height:1.2;transition:color .25s}
 .m-phone:hover,.m-mail a:hover{color:var(--red)}
@@ -599,7 +599,7 @@ body.menu-open{overflow:hidden}
   .m-consult{top:8px;right:64px;font-size:0;gap:0;padding:0 16px}.m-close{top:8px;right:8px}.m-head{height:64px}.m-head .logo{top:21px;left:16px}
   .m-body{grid-template-columns:1fr;min-height:0;height:auto}.m-tabs{border-right:0}.m-tab{height:56px;padding:0 16px}.m-n{width:40px}.m-t{font-size:24px}
   .m-panels{padding:24px 16px}.m-panel.on{grid-template-columns:1fr;row-gap:24px}.m-links a{font-size:20px}.m-card{min-height:320px}.m-ct{font-size:22px}.m-big{font-size:72px}
-  .m-grid,.m-grid2{grid-template-columns:1fr 1fr;row-gap:20px}.m-foot{grid-template-columns:1fr;row-gap:20px;padding:24px 16px}
+  .m-grid,.m-grid2{grid-template-columns:1fr 1fr;row-gap:20px}.m-foot{height:auto;grid-template-columns:1fr;row-gap:20px;padding:24px 16px}
 }
 
 /* ---------- Мобильная версия (упрощённо) ---------- */
@@ -691,7 +691,7 @@ body.menu-open{overflow:hidden}
   <div class="m-body">
     <div class="m-tabs" role="tablist"><button type="button" class="m-tab on" data-i="0" aria-selected="true"><span class="m-n">01</span><span class="m-t">О компании</span><span class="m-ta"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span></button><button type="button" class="m-tab" data-i="1" aria-selected="false"><span class="m-n">02</span><span class="m-t">Продукты</span><span class="m-ta"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span></button><button type="button" class="m-tab" data-i="2" aria-selected="false"><span class="m-n">03</span><span class="m-t">Услуги</span><span class="m-ta"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span></button><button type="button" class="m-tab" data-i="3" aria-selected="false"><span class="m-n">04</span><span class="m-t">Проекты</span><span class="m-ta"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span></button><button type="button" class="m-tab" data-i="4" aria-selected="false"><span class="m-n">05</span><span class="m-t">Новости</span><span class="m-ta"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span></button><button type="button" class="m-tab" data-i="5" aria-selected="false"><span class="m-n">06</span><span class="m-t">Карьера</span><span class="m-ta"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span></button><button type="button" class="m-tab" data-i="6" aria-selected="false"><span class="m-n">07</span><span class="m-t">Инвесторам</span><span class="m-ta"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span></button></div>
     <div class="m-panels"><div class="m-panel on" data-i="0"><div class="m-col"><nav class="m-links"><a href="#">О компании</a><a href="#">Награды и сертификаты</a><a href="#">Партнёры</a><a href="#">Контакты</a><a href="#">Вопросы и ответы</a></nav><a class="btn m-btn" href="#"><span>Подробнее о компании</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></a></div><a class="m-card" href="#"><span class="m-lbl">[ О компании ]</span><span class="m-carr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span><span class="m-cb"><b class="m-ct">Российское ПО и&nbsp;оборудование для суверенной ИТ-инфраструктуры</b><span class="m-cd">8&nbsp;офисов в&nbsp;России · 900+ сотрудников · 500+ проектов по&nbsp;всей РФ и&nbsp;за&nbsp;рубежом</span><span class="m-more">Подробнее<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span></span></a></div><div class="m-panel" data-i="1"><div class="m-prod"><h3 class="m-h">Инфраструктурное ПО</h3>
-<div class="m-grid"><div><span class="m-cat">Операционные системы</span><a href="#">РЕД ОС</a><a href="#">РЕД ОС М</a><a href="#">РЕДВАЙН</a></div><div><span class="m-cat">Виртуализация</span><a href="#">РЕД Виртуализация</a><a href="#">РЕД ВРМ</a></div><div><span class="m-cat">Управление ИТ-инфраструктурой</span><a href="#">РЕД АДМ</a></div><div><span class="m-cat">Управление данными</span><a href="#">РЕД База Данных</a><a href="#">РБД Эксперт</a><a href="#">РБД Монитор</a><a href="#">РЕД КВАНТ</a></div></div>
+<div class="m-grid"><div><span class="m-cat">Операционные системы</span><a href="#">РЕД ОС</a><a href="red-os-m.html">РЕД ОС М</a><a href="#">РЕДВАЙН</a></div><div><span class="m-cat">Виртуализация</span><a href="#">РЕД Виртуализация</a><a href="#">РЕД ВРМ</a></div><div><span class="m-cat">Управление ИТ-инфраструктурой</span><a href="#">РЕД АДМ</a></div><div><span class="m-cat">Управление данными</span><a href="#">РЕД База Данных</a><a href="#">РБД Эксперт</a><a href="#">РБД Монитор</a><a href="#">РЕД КВАНТ</a></div></div>
 <h3 class="m-h m-h2">Цифровизация: информационные<br>системы и&nbsp;прикладные решения</h3>
 <div class="m-grid m-grid2"><div><a href="#">ЦС Взыскатель</a><a href="#">РЕДШЛЮЗ</a><a href="#">ЦППИ</a></div><div><a href="#">РЕД Платформа</a><a href="#">РЕД V</a></div><div class="m-sip"><a href="#">Системы интеллектуальных помощников (СИП)</a><ul><li><a href="#">Цифровая приёмная</a></li><li><a href="#">КАДАСТР</a></li><li><a href="#">Классификатор схем</a></li><li><a href="#">Интеллектуальный информатор</a></li></ul></div></div>
 <a class="btn m-btn" href="#"><span>Все продукты</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></a></div></div><div class="m-panel" data-i="2"><div class="m-col"><nav class="m-links"><a href="#">Услуги</a><a href="#">Комплексное импортозамещение ИТ-систем</a><a href="#">Заказная разработка ПО</a><a href="#">Разработка госуслуг через ВКУ</a><a href="#">Техническая поддержка и сопровождение</a></nav><a class="btn m-btn" href="#"><span>Все услуги</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></a></div><a class="m-card" href="#"><span class="m-lbl">[ Консультация ]</span><span class="m-carr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span><span class="m-cb"><b class="m-ct">Не знаете, с&nbsp;чего начать?</b><span class="m-cd">Расскажите нам о&nbsp;своём проекте, и&nbsp;мы поможем подобрать необходимые услуги.</span><span class="m-more">Связаться с нами<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span></span></a></div><div class="m-panel" data-i="3"><div class="m-col"><nav class="m-links"><a href="#">Проекты</a><a href="#">Госсектор</a><a href="#">Транспорт</a><a href="#">Образование</a><a href="#">Промышленность</a><a href="#">Финансы</a><a href="#">Нефтегаз</a></nav><a class="btn m-btn" href="#"><span>Все проекты</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></a></div><a class="m-card" href="#"><span class="m-lbl">[ Минтранс России ]</span><span class="m-carr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span><span class="m-cb"><b class="m-big">100%</b><span class="m-cd">Внедрение РЕД ОС в&nbsp;автоматизированную систему управления транспортным комплексом</span><span class="m-more">Смотреть проект<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span></span></a></div><div class="m-panel" data-i="4"><div class="m-col"><nav class="m-links"><a href="#">Новости</a><a href="#">Новости</a><a href="#">Анонсы</a><a href="#">Статьи</a><a href="#">Для СМИ</a></nav><a class="btn m-btn" href="#"><span>Все новости</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></a></div><a class="m-card" href="#"><span class="m-lbl">[ 5 декабря 2025 ]</span><span class="m-carr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span><span class="m-cb"><b class="m-ct">РЕД СОФТ принял участие в&nbsp;«Технодне» Госкорпорации Ростех по&nbsp;цифровой трансформации промышленности</b><span class="m-more">Читать<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span></span></a></div><div class="m-panel" data-i="5"><div class="m-col"><nav class="m-links"><a href="#">Карьера</a><a href="#">Вакансии</a><a href="#">Истории сотрудников</a><a href="#">Новости карьеры</a></nav><a class="btn m-btn" href="#"><span>Все вакансии</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></a></div><a class="m-card" href="#"><span class="m-lbl">[ Вакансии ]</span><span class="m-carr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span><span class="m-cb"><b class="m-ct">Создавайте технологии будущего в&nbsp;РЕД СОФТ</b><span class="m-cd">Мы ищем талантливых разработчиков, тестировщиков, инженеров и&nbsp;архитекторов.</span><span class="m-more">Смотреть вакансии<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span></span></a></div><div class="m-panel" data-i="6"><div class="m-col"><nav class="m-links"><a href="#">Инвесторам</a><a href="#">Календарь</a><a href="#">Раскрытие информации</a><a href="#">Инвестиционная привлекательность</a><a href="#">Новости для инвесторов</a><a href="#">Контакты для инвесторов</a></nav><a class="btn m-btn" href="#"><span>Раздел для инвесторов</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></a></div><a class="m-card" href="#"><span class="m-lbl">[ Кредитный рейтинг ]</span><span class="m-carr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span><span class="m-cb"><b class="m-big">BBB+</b><span class="m-cd">Кредитный рейтинг АКРА, прогноз «стабильный»</span><span class="m-more">Подробнее<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span></span></a></div></div>
@@ -781,7 +781,7 @@ body.menu-open{overflow:hidden}
       <div class="img" data-figma-node="1269:1552"><img src="img/product-01.jpg" data-dark="img/dprod-01.jpg" alt="РЕД ОС" loading="lazy" width="886" height="800"></div>
       <div class="info"><div class="cat">01 · Операционные системы</div><div class="name">РЕД ОС</div><div class="desc">Операционная система для серверов и рабочих станций</div><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span></div>
     </a>
-    <a class="card" href="#">
+    <a class="card" href="red-os-m.html" title="Прототип страницы продукта">
       <div class="img" data-figma-node="1269:1562"><img src="img/product-02.jpg" data-dark="img/dprod-02.jpg" alt="РЕД ОС М" loading="lazy" width="886" height="800"></div>
       <div class="info"><div class="cat">02 · Операционные системы</div><div class="name">РЕД ОС М</div><div class="desc">Мобильная ОС: Android- и Linux-приложения на одном ядре</div><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M12 10.5V4H5.5"/></svg></span></div>
     </a>
