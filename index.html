@@ -341,9 +341,9 @@ html[data-theme="dark"] .jv-top .th-d{display:block}
 .clients-head{display:flex;justify-content:space-between;align-items:flex-end}
 .clients-head .h2{margin-top:calc(28 * var(--u))}
 .arrows{display:flex;gap:8px}
-.abtn{display:grid;place-items:center;width:56px;height:56px;border:1px solid rgba(9,9,9,.3);background:transparent;color:var(--black);cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
-.abtn svg{width:20px;height:20px}
-.abtn:hover{background:var(--black);border-color:var(--black);color:#fff}
+.abtn{display:grid;place-items:center;width:48px;height:48px;border:0;background:#F2F2F2;color:var(--black);cursor:pointer;transition:background-color .3s,color .3s}
+.abtn svg{width:16px;height:16px}
+.abtn:hover{background:var(--red);color:#fff}
 .logos{display:grid;grid-template-columns:repeat(4,1fr);margin-top:calc(64 * var(--u));border-left:1px solid rgba(9,9,9,.1);border-top:1px solid rgba(9,9,9,.1)}
 .logo-cell{height:calc(180 * var(--u));display:grid;place-items:center;border-right:1px solid rgba(9,9,9,.1);border-bottom:1px solid rgba(9,9,9,.1);transition:background-color .4s}
 .logo-cell img,.logo-cell svg{display:block;max-width:80%;height:auto;transition:transform .6s var(--ease-out)}
@@ -470,8 +470,8 @@ html[data-theme="dark"] .footer{background:transparent}
 /* клиенты — логотипы на белых плашках */
 html[data-theme="dark"] .logos{border-color:#060606}
 html[data-theme="dark"] .logo-cell{background:#fff;border-color:#060606}
-html[data-theme="dark"] .abtn{width:48px;height:48px;background:#090909;border-color:#090909;color:#fff}
-html[data-theme="dark"] .abtn:hover{background:var(--red);border-color:var(--red)}
+html[data-theme="dark"] .abtn{background:#090909;color:#fff}
+html[data-theme="dark"] .abtn:hover{background:var(--red)}
 /* проекты */
 html[data-theme="dark"] .proj{background:#090909}
 html[data-theme="dark"] .proj:hover{background:#111113}
